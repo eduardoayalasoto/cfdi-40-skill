@@ -2,7 +2,7 @@
 
 Skill para Claude Code CLI con referencia técnica completa del estándar **CFDI 4.0** (Anexo 20, SAT México).
 
-Cubre: estructura XML, reglas de llenado campo a campo, todos los catálogos, matriz completa de 122 errores CFDI40xxx con causa y solución, transformaciones XSLT, validación XSD y los complementos **Pagos 2.0**, **Carta Porte 3.1** y **Nómina 1.2 (Rev. E)** con sus matrices de error (CRPxxxxx, CPxxx, NOMxxx).
+Cubre: estructura XML, reglas de llenado campo a campo, todos los catálogos, matriz completa de 122 errores CFDI40xxx con causa y solución, transformaciones XSLT, validación XSD y los complementos **Pagos 2.0**, **Carta Porte 3.1** y **Nómina 1.2 (Rev. E)** con sus matrices de error (CRPxxxxx, CPxxx, NOMxxx), más la **cancelación de CFDI** (esquema SAT 2026).
 
 ---
 
@@ -118,6 +118,8 @@ cfdi-40/
     │                            (TipoPercepcion/TipoDeduccion/TipoOtroPago…)
     │                            y casos especiales (viáticos, ajuste de subsidio,
     │                            ISR anual, indemnización, fallecidos, asimilados)
+    ├── cancelacion.md        ← Cancelación 2026: motivos, aceptación (RMF 2.7.1.34/35),
+    │                           estatus, códigos 201–312, relacionados y patrón de implementación
     └── nomina-errores.md     ← Matriz NOM1–NOM111 por sección con patrón de
                                  error handling para pantallas
 ```

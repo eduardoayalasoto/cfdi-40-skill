@@ -88,6 +88,7 @@ Solo cuando el problema requiere más profundidad de la que hay en este archivo:
 | **Carta Porte 3.1**: estructura, nodos por modo, catálogos de decisión, flujo de captura | `references/carta-porte.md` |
 | **Carta Porte 3.1**: error CPxxx (CP101–CP204) → atributo, regla y cómo resolver | `references/carta-porte-errores.md` |
 | **Pagos 2.0**: error CRPxxxxx (CRP201xx/202xx) → atributo, regla y cómo resolver | `references/pagos-errores.md` |
+| **Cancelación de CFDI**: motivos 01–04, cuándo requiere/no requiere aceptación del receptor (RMF 2.7.1.34/35), estatus del SAT, códigos 201–312, relacionados, plazos y patrón de implementación | `references/cancelacion.md` |
 | **Nómina 1.2**: estructura, catálogos de percepciones/deducciones, casos especiales (viáticos, ajuste subsidio, ISR anual) | `references/nomina.md` |
 | **Nómina 1.2**: error NOMxxx (NOM1–NOM111) → atributo, regla y cómo resolver | `references/nomina-errores.md` |
 
@@ -394,6 +395,22 @@ Complemento `nomina12:Nomina` (namespace `http://www.sat.gob.mx/nomina12`, Versi
 - **Subsidio**: OtroPago 002 con nodo SubsidioAlEmpleo e Importe ≤ SubsidioCausado; topes de SubsidioCausado (NOM101/108) cambian por decreto/UMA — parametrizables.
 
 **Casos especiales** (ver `nomina.md` §7): viáticos (OtroPago 003 → Percepcion 050 + Deduccion 081), ajuste mensual de subsidio (Deduccion 107/002/071 + OtroPago 007/008), ISR anual, separación con TipoRegimen 13, trabajador fallecido (XAXX010101000 + CURP), asimilados (contrato 09, régimen 05–11, sin subsidio).
+
+---
+
+## Cancelación de CFDI — navegador
+
+Detalle profundo en `references/cancelacion.md`. Lo que hay que tener presente siempre:
+
+- **Motivos:** `01` con errores **con relación** (exige UUID del sustituto; el sustituto se emite primero con TipoRelacion `04`) · `02` con errores **sin relación** (cancelar primero, emitir después) · `03` no se llevó a cabo la operación · `04` operación nominativa en **factura global**. Solo el `01` lleva folio de sustitución.
+- **Estatus:** `Cancelable sin aceptación` | `Cancelable con aceptación` | `No cancelable` (= tiene al menos un relacionado **vigente**; hay que cancelarlo antes). Al solicitar el motivo 01 el vínculo con el sustituto se rompe solo.
+- **Sin aceptación (RMF 2.7.1.35):** total ≤ $1,000, nómina, egreso, traslado, dentro de **24 h** de la emisión, público en general, receptor extranjero, retenciones, Federación, RIF, sistema financiero. **Excepción:** CFDI con Complemento de Pagos (siempre con aceptación), hidrocarburos y Carta Porte con claves `15101505/14/15`.
+- **Con aceptación:** el receptor tiene **3 días hábiles**; sin respuesta = positiva ficta (**Plazo vencido**, cancelado). Si rechaza, el CFDI sigue **Vigente**.
+- **Código `201` = solicitud recibida, NO cancelado.** Consultar el estatus hasta ver `Cancelado`. `202` ya cancelado · `312` UUID no relacionado según el motivo · `311` motivo no válido.
+- **Consulta de estatus:** `N - 601` = datos de consulta mal (no esperar) · `N - 602` = no encontrado (el PAC tarda hasta ~72 h en reportarlo).
+- **Plazo:** a más tardar en el mes de la declaración anual de ISR del ejercicio de emisión; RESICO cancela globales solo en el mes de emisión (LISR 113-G fr. V) / hasta fin de abril del año siguiente (regla 3.13.29).
+- **Soporte documental:** si el CFDI ampara ingresos hay que justificar y soportar el motivo (CFF 29-A párr. 6); guardar el acuse.
+- **Nota de crédito ≠ cancelación:** la nota de crédito (egreso) ampara devoluciones/descuentos y no sustituye cancelar un ingreso.
 
 ---
 
