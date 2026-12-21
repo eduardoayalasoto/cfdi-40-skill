@@ -1,9 +1,9 @@
 {
   "fuente": "https://github.com/phpcfdi/resources-sat-xml",
-  "commit": "be6963fcb22425dc6055634e0b8dfd5cee50021d",
-  "commit_fecha": "2026-06-11T21:00:28-06:00",
+  "commit": "bd52abdfa6056edb075a86fd2cbe0ddb8fa5960a",
+  "commit_fecha": "2026-12-16T15:01:57-06:00",
   "archivos": 51,
-  "contenido_sha256": "f095c0deb2f0c4f7c3367904ae275f7d4e5e9f01e1e7e734cfb29d70281f1e8a",
+  "contenido_sha256": "89bd3dd45d45871dcc7cd312dbe591732096811c3f24fb61007ef52e46430808",
   "licencia": "Unlicense (dominio público; información pública del SAT)",
   "nota": "Generado por scripts/sync_xsd.py. No editar a mano."
 }
