@@ -17610,6 +17610,9 @@
 			<xs:enumeration value="3917210302"/>
 			<xs:enumeration value="3917210399"/>
 			<xs:enumeration value="3917220301"/>
+			<xs:enumeration value="3917220302"/>
+			<xs:enumeration value="3917220303"/>
+			<xs:enumeration value="3917220304"/>
 			<xs:enumeration value="3917220399"/>
 			<xs:enumeration value="3917230401"/>
 			<xs:enumeration value="3917230402"/>
@@ -17625,6 +17628,8 @@
 			<xs:enumeration value="3917339900"/>
 			<xs:enumeration value="3917399900"/>
 			<xs:enumeration value="3917400100"/>
+			<xs:enumeration value="3917400101"/>
+			<xs:enumeration value="3917400199"/>
 			<xs:enumeration value="3918100201"/>
 			<xs:enumeration value="3918100299"/>
 			<xs:enumeration value="3918909100"/>
@@ -17650,6 +17655,7 @@
 			<xs:enumeration value="3920430399"/>
 			<xs:enumeration value="3920499901"/>
 			<xs:enumeration value="3920499902"/>
+			<xs:enumeration value="3920499903"/>
 			<xs:enumeration value="3920499999"/>
 			<xs:enumeration value="3920510100"/>
 			<xs:enumeration value="3920599901"/>
@@ -24099,6 +24105,7 @@
 			<xs:enumeration value="8515800399"/>
 			<xs:enumeration value="8515809101"/>
 			<xs:enumeration value="8515809102"/>
+			<xs:enumeration value="8515809103"/>
 			<xs:enumeration value="8515809199"/>
 			<xs:enumeration value="8515900100"/>
 			<xs:enumeration value="8515909900"/>
@@ -24754,6 +24761,8 @@
 			<xs:enumeration value="8608000402"/>
 			<xs:enumeration value="8608000499"/>
 			<xs:enumeration value="8609000100"/>
+			<xs:enumeration value="8609000101"/>
+			<xs:enumeration value="8609000199"/>
 			<xs:enumeration value="8701100100"/>
 			<xs:enumeration value="8701200100"/>
 			<xs:enumeration value="8701200200"/>
@@ -25806,6 +25815,8 @@
 			<xs:enumeration value="9503000300"/>
 			<xs:enumeration value="9503000400"/>
 			<xs:enumeration value="9503000500"/>
+			<xs:enumeration value="9503000501"/>
+			<xs:enumeration value="9503000599"/>
 			<xs:enumeration value="9503000600"/>
 			<xs:enumeration value="9503000700"/>
 			<xs:enumeration value="9503000800"/>
